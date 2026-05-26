@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Clone</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="info-panel">
+      <div>
+        <p class="eyebrow">Jogo estilo</p>
+        <h1>Snake</h1>
+        <p class="subtitle">Use as setas para mover, coma as frutas e evite bater na parede.</p>
+      </div>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span>Pontuação</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-box">
+          <span>Recorde</span>
+          <strong id="high-score">0</strong>
+        </div>
+      </div>
+      <div class="controls">
+        <p><strong>Controles:</strong> ↑ ↓ ← →</p>
+        <button id="start-btn" type="button">Iniciar jogo</button>
+        <button id="pause-btn" type="button" disabled>Pausar</button>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <canvas id="game-canvas" width="600" height="600" aria-label="Tela do jogo Snake"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div>
+          <h2 id="overlay-title">Snake</h2>
+          <p id="overlay-message">Pressione iniciar para começar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
