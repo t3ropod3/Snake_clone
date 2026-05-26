@@ -15,6 +15,7 @@ Um jogo simples estilo Snake feito com HTML, CSS e JavaScript.
 - `↓` Move para baixo
 - `←` Move para a esquerda
 - `→` Move para a direita
+- Botões de toque foram adicionados para uso em mobile
 
 ## 🚀 Como executar localmente
 

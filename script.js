@@ -164,15 +164,39 @@ function togglePause() {
   }
 }
 
-function changeDirection(key) {
-  if (key === 'ArrowUp' && direction.y !== 1) {
+function applyDirection(dx, dy) {
+  if (dx === 0 && dy === -1 && direction.y !== 1) {
     nextDirection = { x: 0, y: -1 };
-  } else if (key === 'ArrowDown' && direction.y !== -1) {
+  } else if (dx === 0 && dy === 1 && direction.y !== -1) {
     nextDirection = { x: 0, y: 1 };
-  } else if (key === 'ArrowLeft' && direction.x !== 1) {
+  } else if (dx === -1 && dy === 0 && direction.x !== 1) {
     nextDirection = { x: -1, y: 0 };
-  } else if (key === 'ArrowRight' && direction.x !== -1) {
+  } else if (dx === 1 && dy === 0 && direction.x !== -1) {
     nextDirection = { x: 1, y: 0 };
+  }
+}
+
+function changeDirection(key) {
+  if (key === 'ArrowUp') {
+    applyDirection(0, -1);
+  } else if (key === 'ArrowDown') {
+    applyDirection(0, 1);
+  } else if (key === 'ArrowLeft') {
+    applyDirection(-1, 0);
+  } else if (key === 'ArrowRight') {
+    applyDirection(1, 0);
+  }
+}
+
+function handleControlClick(direction) {
+  if (direction === 'up') {
+    applyDirection(0, -1);
+  } else if (direction === 'down') {
+    applyDirection(0, 1);
+  } else if (direction === 'left') {
+    applyDirection(-1, 0);
+  } else if (direction === 'right') {
+    applyDirection(1, 0);
   }
 }
 
@@ -184,6 +208,12 @@ window.addEventListener('keydown', (event) => {
     togglePause();
   }
 });
+
+for (const button of document.querySelectorAll('[data-direction]')) {
+  button.addEventListener('click', () => {
+    handleControlClick(button.dataset.direction);
+  });
+}
 
 startBtn.addEventListener('click', () => {
   resetGame();

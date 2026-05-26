@@ -25,9 +25,18 @@
         </div>
       </div>
       <div class="controls">
-        <p><strong>Controles:</strong> ↑ ↓ ← →</p>
+        <p><strong>Controles:</strong> use o teclado ou os botões abaixo.</p>
         <button id="start-btn" type="button">Iniciar jogo</button>
         <button id="pause-btn" type="button" disabled>Pausar</button>
+
+        <div class="control-pad" aria-label="Controles de toque">
+          <button type="button" class="control-btn" data-direction="up" aria-label="Cima">↑</button>
+          <div class="control-row">
+            <button type="button" class="control-btn" data-direction="left" aria-label="Esquerda">←</button>
+            <button type="button" class="control-btn" data-direction="down" aria-label="Baixo">↓</button>
+            <button type="button" class="control-btn" data-direction="right" aria-label="Direita">→</button>
+          </div>
+        </div>
       </div>
     </section>
 

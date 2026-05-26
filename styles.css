@@ -119,6 +119,32 @@ button:disabled {
   color: #f8fafc;
 }
 
+.control-pad {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.65rem;
+  justify-items: center;
+}
+
+.control-pad .control-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1d4ed8, #2563eb);
+  color: #f8fafc;
+  font-size: 1.35rem;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+  touch-action: manipulation;
+}
+
+.control-row {
+  display: flex;
+  gap: 0.65rem;
+}
+
 .board-wrap {
   position: relative;
   background: rgba(15, 23, 42, 0.88);
